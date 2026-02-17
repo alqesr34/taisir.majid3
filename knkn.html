@@ -1,0 +1,1093 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الموقع الرسمي | تيسير ماجد القيسي</title>
+  <meta name="description" content="الموقع الرسمي لعضو مجلس محافظة بغداد تيسير ماجد القيسي - منصة تواصل ومتابعة النشاطات والخدمات.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #020d19;
+      --primary-2: #041629;
+      --accent: #b8924f;
+      --bg: #f1f2f4;
+      --surface: #f7f5ef;
+      --text: #102033;
+      --muted: #5f6f84;
+      --border: #d4d9e0;
+      --light: #dce3ec;
+      --hero-glow: rgba(184, 146, 79, 0.2);
+      --radius: 16px;
+      --shadow: 0 14px 30px rgba(18, 58, 103, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at 80% -20%, #e0e3e8 0%, transparent 35%), var(--bg);
+      line-height: 1.8;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin-inline: auto;
+    }
+
+    .topbar {
+      background: #031222;
+      color: #e5e7eb;
+      font-size: 0.92rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .topbar .inner {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      flex-wrap: wrap;
+    }
+
+    .topbar .info {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .topbar i {
+      color: var(--accent);
+      margin-left: 6px;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      background: rgba(247, 245, 239, 0.95);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar .inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 74px;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 900;
+      font-size: 1.16rem;
+      white-space: nowrap;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: var(--light);
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow: 0 8px 16px rgba(18, 58, 103, 0.28);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--border);
+      background: #f7f5ef;
+      color: var(--primary);
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.97rem;
+      padding: 8px 12px;
+      border-radius: 10px;
+      transition: 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary);
+      background: #e1e4e9;
+    }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: var(--light) !important;
+      box-shadow: 0 6px 12px rgba(2, 13, 25, 0.2);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #01060d 0%, #020d19 45%, #041629 100%);
+      color: var(--light);
+      padding: 84px 0 74px;
+      border-bottom-left-radius: 36px;
+      border-bottom-right-radius: 36px;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(40px);
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 260px;
+      height: 260px;
+      background: var(--hero-glow);
+      right: -80px;
+      top: -60px;
+    }
+
+    .hero::after {
+      width: 300px;
+      height: 300px;
+      background: rgba(232, 237, 244, 0.09);
+      left: -120px;
+      bottom: -90px;
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(232, 237, 244, 0.16);
+      border: 1px solid rgba(232, 237, 244, 0.25);
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 6px 0 10px;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      line-height: 1.35;
+    }
+
+    .hero p {
+      margin: 0 0 22px;
+      color: #e5e7eb;
+      max-width: 680px;
+      font-size: 1.06rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 11px 18px;
+      text-decoration: none;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.25s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #1c2432;
+      box-shadow: 0 5px 10px rgba(184, 146, 79, 0.2);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-light {
+      background: rgba(232, 237, 244, 0.13);
+      color: var(--light);
+      border-color: rgba(232, 237, 244, 0.38);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(120px, 1fr));
+      gap: 12px;
+    }
+
+    .stat {
+      background: rgba(232, 237, 244, 0.1);
+      border: 1px solid rgba(232, 237, 244, 0.2);
+      border-radius: 14px;
+      padding: 11px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.18rem;
+      color: var(--light);
+      line-height: 1.2;
+    }
+
+    .stat span {
+      color: #e5e7eb;
+      font-size: 0.9rem;
+    }
+
+    .hero-card {
+      background: rgba(232, 237, 244, 0.1);
+      border: 1px solid rgba(232, 237, 244, 0.22);
+      border-radius: 18px;
+      padding: 20px;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 14px 30px rgba(3, 15, 28, 0.2);
+    }
+
+    .hero-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+    }
+
+    .hero-card ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .hero-card li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #f1f5f9;
+      font-size: 0.97rem;
+    }
+
+    .hero-card i {
+      color: var(--accent);
+    }
+
+    .section {
+      padding: 68px 0;
+    }
+
+    .section-title {
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .section-title .kicker {
+      color: var(--primary-2);
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+      display: inline-block;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      color: var(--primary);
+      font-size: clamp(1.5rem, 2.7vw, 2.2rem);
+    }
+
+    .section-title p {
+      margin: 8px auto 0;
+      max-width: 760px;
+      color: var(--muted);
+    }
+
+    .about-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel h3 {
+      margin: 0 0 8px;
+      color: var(--primary);
+      font-size: 1.14rem;
+    }
+
+    .panel p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .features {
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .features div {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #1f2937;
+      font-weight: 700;
+    }
+
+    .features i {
+      color: #2e7d32;
+    }
+
+    .goals {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .goal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .goal-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 30px rgba(18, 58, 103, 0.16);
+    }
+
+    .goal-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: #e3e6eb;
+      color: var(--primary-2);
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .goal-card h3 {
+      margin: 0 0 6px;
+      color: var(--primary);
+      font-size: 1.08rem;
+    }
+
+    .goal-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .news {
+      background: linear-gradient(180deg, #f2f3f5 0%, #eaedf1 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .news-card {
+      background: #f7f5ef;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .news-meta {
+      color: var(--primary-2);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .news-card h3 {
+      margin: 0;
+      color: var(--primary);
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+
+    .news-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .news-media {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0b1726;
+    }
+
+    .news-media img,
+    .news-media video,
+    .news-media iframe {
+      width: 100%;
+      display: block;
+      border: 0;
+    }
+
+    .news-media video {
+      max-height: 280px;
+      object-fit: cover;
+    }
+
+    .news-media iframe {
+      aspect-ratio: 16 / 9;
+    }
+
+    .news-link {
+      margin-top: auto;
+      color: var(--primary-2);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .contact-section {
+      background: #010a14;
+      color: #dbe7f6;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 16px;
+    }
+
+    .contact-card {
+      background: rgba(232, 237, 244, 0.08);
+      border: 1px solid rgba(232, 237, 244, 0.18);
+      border-radius: 16px;
+      padding: 20px;
+      backdrop-filter: blur(4px);
+    }
+
+    .contact-card h3 {
+      margin: 0 0 8px;
+      color: var(--light);
+    }
+
+    .contact-list {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .contact-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #dbe7f6;
+    }
+
+    .contact-list i {
+      color: var(--accent);
+      width: 18px;
+    }
+
+    .social {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .social a {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(232, 237, 244, 0.28);
+      color: var(--light);
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      transition: 0.25s ease;
+    }
+
+    .social a:hover {
+      background: rgba(232, 237, 244, 0.14);
+    }
+
+    .contact-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .contact-form .full {
+      grid-column: 1 / -1;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field label {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #e6eef9;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid rgba(232, 237, 244, 0.28);
+      border-radius: 11px;
+      background: rgba(232, 237, 244, 0.09);
+      color: var(--light);
+      font-family: inherit;
+      padding: 11px 12px;
+      outline: none;
+    }
+
+    .field select {
+      background: rgba(4, 22, 41, 0.9);
+      color: #f1f5f9;
+    }
+
+    .field select option {
+      background: #041629;
+      color: #f1f5f9;
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: #cbd9ea;
+    }
+
+    .form-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .form-message {
+      font-weight: 700;
+      min-height: 26px;
+      font-size: 0.93rem;
+    }
+
+    footer {
+      background: #00070f;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 18px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.92rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .about-wrap,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .goals {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .news-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .menu-toggle {
+        display: inline-grid;
+        place-items: center;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 74px;
+        right: 4%;
+        left: 4%;
+        background: #f7f5ef;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        padding: 10px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .goals,
+      .news-grid,
+      .contact-form {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-form .full {
+        grid-column: auto;
+      }
+
+      .hero {
+        border-bottom-left-radius: 24px;
+        border-bottom-right-radius: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="container inner">
+      <div class="info">
+        <span><i class="fas fa-location-dot"></i> العراق بغداد</span>
+        <span><i class="fas fa-phone"></i> 07838961231</span>
+      </div>
+      <div class="info">
+        <span><i class="fas fa-envelope"></i> taisirmajidnajm@gmail.com</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <div class="container inner">
+      <a href="#home" class="brand">
+        <span class="brand-badge"><i class="fas fa-landmark"></i></span>
+        <span>تيسير ماجد القيسي</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active">الرئيسية</a></li>
+        <li><a href="#about">من نحن</a></li>
+        <li><a href="#vision">الرؤية والأهداف</a></li>
+        <li><a href="#news">المركز الإعلامي</a></li>
+        <li><a href="#contact" class="nav-cta">تواصل معنا</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <span class="hero-kicker"><i class="fas fa-award"></i> منصة رسمية لخدمة المواطنين</span>
+        <h1>الموقع الرسمي لعضو مجلس محافظة بغداد<br>تيسير ماجد القيسي</h1>
+        <p>منصة تواصل مباشرة لعرض النشاطات الرسمية واستقبال الشكاوى والمقترحات ومتابعة الملفات الخدمية ذات الأولوية بما يخدم أهل بغداد الكرام.</p>
+
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary"><i class="fas fa-paper-plane"></i> إرسال شكوى أو مقترح</a>
+          <a href="#news" class="btn btn-light"><i class="fas fa-newspaper"></i> آخر الأخبار</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <strong>24/7</strong>
+            <span>قناة تواصل مستمرة</span>
+          </div>
+          <div class="stat">
+            <strong>+120</strong>
+            <span>متابعة ميدانية</span>
+          </div>
+          <div class="stat">
+            <strong>شفافية</strong>
+            <span>في عرض النشاطات</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-card reveal">
+        <h3>محاور العمل الحالية</h3>
+        <ul>
+          <li><i class="fas fa-circle-check"></i> تطوير البنية التحتية للأحياء</li>
+          <li><i class="fas fa-circle-check"></i> تحسين الخدمات البلدية والصحية</li>
+          <li><i class="fas fa-circle-check"></i> تسريع إنجاز معاملات المواطنين</li>
+          <li><i class="fas fa-circle-check"></i> التواصل الميداني مع الأهالي</li>
+        </ul>
+      </aside>
+    </div>
+  </header>
+
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-title reveal">
+        <span class="kicker">من نحن</span>
+        <h2>رسالة واضحة وأداء مؤسسي</h2>
+        <p>نعمل وفق نهج رسمي قائم على الشفافية، المتابعة، والالتزام بتحويل احتياجات المواطنين إلى برامج عمل قابلة للتنفيذ.</p>
+      </div>
+
+      <div class="about-wrap">
+        <article class="panel reveal">
+          <h3>نبذة تعريفية</h3>
+          <p>عضو في مجلس محافظة بغداد، يسعى لخدمة أهالي العاصمة عبر مبادرات خدمية ومتابعة ميدانية مستمرة للملفات ذات الأولوية، مع التركيز على جودة الخدمات العامة وتحسين حياة المواطن اليومية.</p>
+          <div class="features">
+            <div><i class="fas fa-check-circle"></i> الشفافية في العمل الحكومي</div>
+            <div><i class="fas fa-check-circle"></i> النزاهة والإخلاص في الأداء</div>
+            <div><i class="fas fa-check-circle"></i> المواطن أولًا في كل قرار</div>
+          </div>
+        </article>
+
+        <article class="panel reveal">
+          <h3>منهجية المتابعة</h3>
+          <p>نستند إلى التوثيق، قياس الإنجاز، والتواصل المباشر مع الجهات المختصة لتسريع الحلول. كما نُعلي من قيمة المساءلة الإدارية بما يضمن استدامة الأثر الخدمي على المدى القريب والبعيد.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="vision">
+    <div class="container">
+      <div class="section-title reveal">
+        <span class="kicker">رؤيتنا</span>
+        <h2>أهداف المرحلة القادمة</h2>
+        <p>خطة عمل متوازنة تستهدف القطاعات الأكثر تأثيرًا على حياة المواطنين في بغداد.</p>
+      </div>
+
+      <div class="goals">
+        <article class="goal-card reveal">
+          <div class="goal-icon"><i class="fas fa-road"></i></div>
+          <h3>البنية التحتية</h3>
+          <p>تطوير الطرق وشبكات الصرف وتحسين واقع الخدمات في الأحياء.</p>
+        </article>
+        <article class="goal-card reveal">
+          <div class="goal-icon"><i class="fas fa-school"></i></div>
+          <h3>التعليم</h3>
+          <p>دعم البيئة التعليمية وتعزيز الجاهزية الخدمية للمؤسسات التربوية.</p>
+        </article>
+        <article class="goal-card reveal">
+          <div class="goal-icon"><i class="fas fa-heart-pulse"></i></div>
+          <h3>الصحة</h3>
+          <p>متابعة الخدمات الصحية ورفع كفاءة المراكز والمستشفيات.</p>
+        </article>
+        <article class="goal-card reveal">
+          <div class="goal-icon"><i class="fas fa-people-group"></i></div>
+          <h3>الخدمات الاجتماعية</h3>
+          <p>رعاية الشرائح المتعففة وضمان وصول الدعم إلى مستحقيه.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section news" id="news">
+    <div class="container">
+      <div class="section-title reveal">
+        <span class="kicker">المركز الإعلامي</span>
+        <h2>آخر النشاطات الرسمية</h2>
+        <p>ملخصات دورية لأبرز اللقاءات الميدانية والزيارات والاجتماعات الخدمية.</p>
+      </div>
+
+      <div class="news-grid" id="newsGrid"></div>
+    </div>
+  </section>
+
+  <section class="section contact-section" id="contact">
+    <div class="container contact-grid">
+      <article class="contact-card reveal">
+        <h3>معلومات التواصل</h3>
+        <p>نرحّب بجميع الملاحظات والشكاوى والمقترحات، وسيتم التعامل معها ضمن آلية متابعة منظمة.</p>
+
+        <ul class="contact-list">
+          <li><i class="fas fa-envelope"></i> taisirmajidnajm@gmail.com</li>
+          <li><i class="fas fa-phone"></i> 07838961231</li>
+          <li><i class="fas fa-location-dot"></i> بغداد - مكتب مجلس المحافظة</li>
+        </ul>
+
+        <div class="social">
+          <a href="https://www.facebook.com/taisirmajid" target="_blank" rel="noopener noreferrer" aria-label="facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://twitter.com/taisir_majid" target="_blank" rel="noopener noreferrer" aria-label="twitter"><i class="fab fa-twitter"></i></a>
+          <a href="https://t.me/taisir_majid" target="_blank" rel="noopener noreferrer" aria-label="telegram"><i class="fab fa-telegram"></i></a>
+          <a href="https://www.tiktok.com/@taisir.majid?_r=1&amp;_t=ZS-9408epStcaT" target="_blank" rel="noopener noreferrer" aria-label="tiktok"><i class="fab fa-tiktok"></i></a>
+          <a href="https://www.instagram.com/taisir.majid" target="_blank" rel="noopener noreferrer" aria-label="instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </article>
+
+      <article class="contact-card reveal">
+        <h3>أرسل شكوى أو مقترح</h3>
+        <form id="contactForm" class="contact-form" autocomplete="off">
+          <div class="field">
+            <label for="name">الاسم الكامل</label>
+            <input id="name" type="text" placeholder="أدخل اسمك الثلاثي" required autocomplete="new-password">
+          </div>
+
+          <div class="field">
+            <label for="phone">رقم الهاتف</label>
+            <input id="phone" type="tel" placeholder="07xxxxxxxxx" required autocomplete="new-password">
+          </div>
+
+          <div class="field full">
+            <label for="type">نوع الرسالة</label>
+            <select id="type" autocomplete="new-password">
+              <option value="complaint">شكوى</option>
+              <option value="suggestion">مقترح</option>
+              <option value="inquiry">استفسار عام</option>
+              <option value="request">طلب مقابلة</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="message">تفاصيل الرسالة</label>
+            <textarea id="message" placeholder="اكتب تفاصيل الرسالة هنا..." required autocomplete="new-password"></textarea>
+          </div>
+
+          <div class="form-actions full">
+            <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> إرسال الرسالة</button>
+            <div id="formMessage" class="form-message"></div>
+          </div>
+        </form>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    جميع الحقوق محفوظة © 2026 | الموقع الرسمي لتيسير ماجد القيسي
+  </footer>
+
+  <script>
+    async function renderPosts() {
+      const newsGrid = document.getElementById('newsGrid');
+
+      try {
+        const response = await fetch('/api/posts');
+        if (!response.ok) {
+          throw new Error('Failed to load posts');
+        }
+
+        const posts = await response.json();
+
+        if (!Array.isArray(posts) || posts.length === 0) {
+          newsGrid.innerHTML = '<article class="news-card reveal visible"><p>لا توجد نشورات متاحة حاليًا.</p></article>';
+          return;
+        }
+
+        function buildMedia(post) {
+          if (post.video_url) {
+            const isFile = /\.(mp4|webm|ogg)(\?.*)?$/i.test(post.video_url);
+            if (isFile) {
+              return `
+                <div class="news-media">
+                  <video controls preload="metadata" src="${post.video_url}"></video>
+                </div>
+              `;
+            }
+
+            return `
+              <div class="news-media">
+                <iframe src="${post.video_url}" title="${post.title}" allowfullscreen></iframe>
+              </div>
+            `;
+          }
+
+          if (post.image_url) {
+            return `
+              <div class="news-media">
+                <img src="${post.image_url}" alt="${post.title}">
+              </div>
+            `;
+          }
+
+          return '';
+        }
+
+        newsGrid.innerHTML = posts.map(function (post) {
+          const mediaHtml = buildMedia(post);
+          return `
+            <article class="news-card reveal visible">
+              <span class="news-meta"><i class="far fa-calendar"></i> ${post.date}</span>
+              ${mediaHtml}
+              <h3>${post.title}</h3>
+              <p>${post.text}</p>
+              <a class="news-link" href="#contact">استفسار حول الخبر <i class="fas fa-arrow-left"></i></a>
+            </article>
+          `;
+        }).join('');
+      } catch (error) {
+        newsGrid.innerHTML = '<article class="news-card reveal visible"><p>تعذر تحميل النشورات الآن.</p></article>';
+      }
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', function () {
+      navLinks.classList.toggle('open');
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        navLinks.classList.remove('open');
+      });
+    });
+
+    const form = document.getElementById('contactForm');
+    const formMessage = document.getElementById('formMessage');
+
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const messageType = document.getElementById('type').value;
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !phone || !message) {
+        formMessage.textContent = 'يرجى إكمال الحقول المطلوبة قبل الإرسال.';
+        formMessage.style.color = '#ffb4b4';
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            name: name,
+            phone: phone,
+            type: messageType,
+            message: message
+          })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.ok) {
+          formMessage.textContent = result.message || 'حدث خطأ أثناء الإرسال.';
+          formMessage.style.color = '#ffb4b4';
+          return;
+        }
+
+        formMessage.textContent = result.message;
+        formMessage.style.color = '#a7f3d0';
+        form.reset();
+      } catch (error) {
+        formMessage.textContent = 'تعذر الاتصال بالخادم. حاول مرة أخرى.';
+        formMessage.style.color = '#ffb4b4';
+      }
+    });
+
+    window.addEventListener('load', function () {
+      form.reset();
+      document.getElementById('name').value = '';
+      document.getElementById('phone').value = '';
+      document.getElementById('type').selectedIndex = 0;
+      document.getElementById('message').value = '';
+    });
+
+    renderPosts();
+
+    const revealItems = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    revealItems.forEach(function (el) {
+      observer.observe(el);
+    });
+  </script>
+</body>
+
+</html>

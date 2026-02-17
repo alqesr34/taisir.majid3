@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a121d;
+      --surface: #111d2b;
+      --surface-2: #142335;
+      --border: #24384f;
+      --text: #dce3ec;
+      --muted: #9fb0c4;
+      --accent: #b8924f;
+      --danger: #ef4444;
+      --ok: #22c55e;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(180deg, #070d15 0%, var(--bg) 100%);
+      color: var(--text);
+    }
+
+    .container { width: min(1220px, 94%); margin: 0 auto; padding: 18px 0 28px; }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .header h1 { margin: 0; font-size: 1.4rem; }
+    .header .actions { display: flex; gap: 8px; }
+
+    .link {
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: .9rem;
+    }
+
+    .grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 12px; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .stat-card h3 { margin: 0 0 6px; font-size: .95rem; color: var(--muted); }
+    .stat-card strong { font-size: 1.3rem; color: var(--text); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .card h2 { margin: 0 0 10px; font-size: 1.05rem; }
+
+    .flash {
+      margin-bottom: 10px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: .9rem;
+    }
+
+    .flash.success { background: rgba(34, 197, 94, .12); border: 1px solid rgba(34, 197, 94, .33); color: #86efac; }
+    .flash.error { background: rgba(239, 68, 68, .14); border: 1px solid rgba(239, 68, 68, .33); color: #fca5a5; }
+
+    .field { display: grid; gap: 5px; margin-bottom: 8px; }
+    .field label { color: var(--muted); font-size: .88rem; }
+
+    input, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      padding: 9px 10px;
+      outline: none;
+    }
+
+    textarea { min-height: 88px; resize: vertical; }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--accent); color: #141414; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-ghost { background: #1d2d42; color: var(--text); border: 1px solid var(--border); }
+
+    .list { display: grid; gap: 10px; max-height: 520px; overflow: auto; }
+
+    .item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .item h3 { margin: 0 0 6px; font-size: .98rem; }
+    .meta { color: var(--muted); font-size: .85rem; margin-bottom: 6px; }
+    .item p { margin: 0 0 8px; color: #c7d3e1; white-space: pre-wrap; }
+    .inline { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    details {
+      border-top: 1px solid var(--border);
+      margin-top: 10px;
+      padding-top: 8px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--muted);
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    .media {
+      display: grid;
+      gap: 8px;
+      margin: 8px 0;
+    }
+
+    .media img {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .media video {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr auto;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .filters input,
+    .filters select {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      padding: 9px 10px;
+      outline: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: .78rem;
+      background: #1d2d42;
+      color: var(--text);
+    }
+
+    .badge.new { border: 1px solid rgba(34, 197, 94, .4); color: #86efac; }
+    .badge.in_progress { border: 1px solid rgba(251, 191, 36, .4); color: #fde68a; }
+    .badge.done { border: 1px solid rgba(148, 163, 184, .4); color: #cbd5f5; }
+
+    .empty {
+      color: var(--muted);
+      text-align: center;
+      border: 1px dashed var(--border);
+      padding: 14px;
+      border-radius: 10px;
+    }
+
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: 1fr; }
+      .filters { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>لوحة التحكم الخاصة</h1>
+      <div class="actions">
+        <a class="link" href="{{ url_for('index') }}">العودة للموقع</a>
+        <a class="link" href="{{ url_for('admin_logout') }}">تسجيل الخروج</a>
+      </div>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <div class="stats">
+      <div class="stat-card">
+        <h3>إجمالي النشورات</h3>
+        <strong>{{ stats.posts }}</strong>
+      </div>
+      <div class="stat-card">
+        <h3>إجمالي الرسائل</h3>
+        <strong>{{ stats.messages }}</strong>
+      </div>
+      <div class="stat-card">
+        <h3>رسائل جديدة</h3>
+        <strong>{{ stats.new }}</strong>
+      </div>
+      <div class="stat-card">
+        <h3>قيد المتابعة</h3>
+        <strong>{{ stats.in_progress }}</strong>
+      </div>
+      <div class="stat-card">
+        <h3>منجزة</h3>
+        <strong>{{ stats.done }}</strong>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>إضافة نشر جديد</h2>
+        <form method="post" action="{{ url_for('admin_create_post') }}" enctype="multipart/form-data">
+          <div class="field">
+            <label>عنوان النشر</label>
+            <input name="title" required>
+          </div>
+          <div class="field">
+            <label>التاريخ</label>
+            <input name="date" type="date" required>
+          </div>
+          <div class="field">
+            <label>النص المختصر</label>
+            <textarea name="text" required></textarea>
+          </div>
+          <label class="badge"><input type="checkbox" name="pinned" value="1"> تثبيت النشر</label>
+          <div class="field">
+            <label>صورة للنشر (اختياري)</label>
+            <input name="image" type="file" accept="image/*">
+          </div>
+          <div class="field">
+            <label>فيديو للنشر (اختياري)</label>
+            <input name="video" type="file" accept="video/*">
+          </div>
+          <button class="btn btn-primary" type="submit">حفظ النشر</button>
+        </form>
+
+        <hr style="border-color:var(--border); opacity:.4; margin:12px 0;">
+
+        <h2>إدارة النشورات الحالية</h2>
+        <div class="list">
+          {% for post in posts %}
+          <article class="item">
+            <h3>{{ post['title'] }}</h3>
+            <div class="meta">{{ post['date'] }}</div>
+            <div class="inline">
+              {% if post['pinned'] %}
+                <span class="badge new">مثبت</span>
+              {% endif %}
+              <form method="post" action="{{ url_for('admin_toggle_post_pin', post_id=post['id']) }}">
+                <input type="hidden" name="pinned" value="{% if post['pinned'] %}0{% else %}1{% endif %}">
+                <button type="submit" class="btn btn-ghost">{% if post['pinned'] %}إلغاء التثبيت{% else %}تثبيت{% endif %}</button>
+              </form>
+              <form method="post" action="{{ url_for('admin_delete_post', post_id=post['id']) }}">
+                <button type="submit" class="btn btn-danger">حذف</button>
+              </form>
+            </div>
+
+            <details>
+              <summary>تعديل المحتوى</summary>
+              <p>{{ post['text'] }}</p>
+
+              <div class="media">
+                {% if post['image_filename'] %}
+                  <img src="{{ url_for('static', filename='uploads/' ~ post['image_filename']) }}" alt="{{ post['title'] }}">
+                {% endif %}
+                {% if post['video_filename'] %}
+                  <video controls src="{{ url_for('static', filename='uploads/' ~ post['video_filename']) }}"></video>
+                {% endif %}
+              </div>
+
+              <form method="post" action="{{ url_for('admin_update_post', post_id=post['id']) }}" enctype="multipart/form-data">
+                <div class="field"><input name="title" value="{{ post['title'] }}" required></div>
+                <div class="field"><input name="date" type="date" value="{{ post['date'] }}" required></div>
+                <div class="field"><textarea name="text" required>{{ post['text'] }}</textarea></div>
+                <label class="badge"><input type="checkbox" name="pinned" value="1" {% if post['pinned'] %}checked{% endif %}> تثبيت النشر</label>
+                <div class="field"><input name="image" type="file" accept="image/*"></div>
+                {% if post['image_filename'] %}
+                  <label class="badge"><input type="checkbox" name="remove_image" value="1"> إزالة الصورة الحالية</label>
+                {% endif %}
+                <div class="field"><input name="video" type="file" accept="video/*"></div>
+                {% if post['video_filename'] %}
+                  <label class="badge"><input type="checkbox" name="remove_video" value="1"> إزالة الفيديو الحالي</label>
+                {% endif %}
+                <div class="inline">
+                  <button type="submit" class="btn btn-primary">تحديث</button>
+                </div>
+              </form>
+            </details>
+          </article>
+          {% else %}
+          <div class="empty">لا توجد نشورات.</div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>الرسائل الواردة</h2>
+        <form method="get" action="{{ url_for('admin_dashboard') }}" class="filters">
+          <input name="q" placeholder="بحث بالاسم أو الهاتف" value="{{ filters.q }}">
+          <select name="type">
+            <option value="">كل الأنواع</option>
+            <option value="complaint" {% if filters.type == 'complaint' %}selected{% endif %}>شكوى</option>
+            <option value="suggestion" {% if filters.type == 'suggestion' %}selected{% endif %}>مقترح</option>
+            <option value="inquiry" {% if filters.type == 'inquiry' %}selected{% endif %}>استفسار</option>
+            <option value="request" {% if filters.type == 'request' %}selected{% endif %}>طلب مقابلة</option>
+          </select>
+          <select name="status">
+            <option value="">كل الحالات</option>
+            <option value="new" {% if filters.status == 'new' %}selected{% endif %}>جديد</option>
+            <option value="in_progress" {% if filters.status == 'in_progress' %}selected{% endif %}>قيد المتابعة</option>
+            <option value="done" {% if filters.status == 'done' %}selected{% endif %}>منجز</option>
+          </select>
+          <button class="btn btn-ghost" type="submit">بحث</button>
+        </form>
+
+        <div class="inline" style="margin-bottom:10px;">
+          <a class="link" href="{{ url_for('admin_export_messages', q=filters.q, type=filters.type, status=filters.status) }}">تصدير CSV</a>
+        </div>
+
+        <div class="list">
+          {% for message in messages %}
+          <article class="item">
+            <h3>{{ message['name'] }} - {{ message['phone'] }}</h3>
+            <div class="meta">{{ message['created_at'] }} | {{ message['type'] }}</div>
+            <div class="badge {{ message['status'] }}">{{ message['status'] }}</div>
+            <p>{{ message['message'] }}</p>
+            <form method="post" action="{{ url_for('admin_update_message_status', message_id=message['id']) }}" class="inline">
+              <select name="status">
+                <option value="new" {% if message['status'] == 'new' %}selected{% endif %}>جديد</option>
+                <option value="in_progress" {% if message['status'] == 'in_progress' %}selected{% endif %}>قيد المتابعة</option>
+                <option value="done" {% if message['status'] == 'done' %}selected{% endif %}>منجز</option>
+              </select>
+              <button class="btn btn-primary" type="submit">تحديث الحالة</button>
+            </form>
+            <form method="post" action="{{ url_for('admin_delete_message', message_id=message['id']) }}">
+              <button class="btn btn-danger" type="submit">حذف الرسالة</button>
+            </form>
+          </article>
+          {% else %}
+          <div class="empty">لا توجد رسائل واردة.</div>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+  </div>
+</body>
+
+</html>
